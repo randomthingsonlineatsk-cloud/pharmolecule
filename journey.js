@@ -188,14 +188,48 @@ export const STEPS = [
     },
   },
   {
+    id: 'module2', phase: 'The marketing application', title: 'Write the Module 2 summaries', app: 'eCTD Dossier Builder (Module 2 Summary Writer)', url: GH + 'ectd-dossier-builder/',
+    story: 'Before the NDA goes out, the regulatory writers write Module 2: the introduction, the Quality Overall Summary from Module 3, the clinical overview with its benefit-risk section, and the clinical summaries and synopses from the VERDANT-1 results and the other studies. Every number must trace to its source and match it, every key risk must be in the proposed label, and the pooled analyses must be in the ISS and ISE in 5.3.5.3, which 2.7.3 and 2.7.4 point to.',
+    todo: ['In the eCTD Dossier Builder, open your Ostrevia US NDA project (not a mission). On the Module 2 tab, in Study data, import your analysis package (.zip) from step 6, so VERDANT-1 is your own results.', 'Write and place 2.2, 2.3, 2.5 (with the benefits and risks table) and 2.7.1 to 2.7.6 in sequence 0000, inserting every value from its source, until the checker shows no errors and nothing typed or out of date. Pool VERDANT-1 and VERDANT-2 for 2.7.3 and 2.7.4.', 'Make sure the ISS and ISE are in 5.3.5.3.', 'On the Module 2 tab, download “Hand-off for the Ostrevia journey (.json)”.'],
+    file: 'Module 2 hand-off (.json)',
+    check(j) {
+      const r = res();
+      if (!need(r, j?.format === 'ectd-dossier-builder/module2-handoff', 'This is not a Module 2 hand-off. On the Module 2 tab of the eCTD Dossier Builder, download “Hand-off for the Ostrevia journey (.json)”.')) return r;
+      const p = j.project ?? {};
+      need(r, p.productId === OSTREVIA && p.region === 'US' && p.appType === 'nda', 'This hand-off is not from an Ostrevia US NDA project.');
+      need(r, !p.mission, 'This is a mission project. Write Module 2 in your own Ostrevia NDA project.');
+      const req = ['2.2', '2.3', '2.5', '2.7.1', '2.7.2', '2.7.3', '2.7.4', '2.7.5', '2.7.6'];
+      const missing = req.filter((c) => !j.docs?.[c]?.placed);
+      need(r, missing.length === 0, `Not written and placed yet: ${missing.join(', ')}.`);
+      const placed = req.filter((c) => j.docs?.[c]?.placed);
+      const bad = (k) => placed.filter((c) => (j.docs[c][k] ?? 1) > 0);
+      need(r, bad('errors').length === 0, `Claim checker errors in ${bad('errors').join(', ')}.`);
+      need(r, bad('unlinked').length === 0, `Values typed rather than inserted from their source in ${bad('unlinked').join(', ')}.`);
+      need(r, bad('stale').length === 0, `Linked fields out of date in ${bad('stale').join(', ')}.`);
+      const br = j.benefitRisk ?? {};
+      need(r, (br.benefits ?? 0) >= 2 && (br.risks ?? 0) >= 2, '2.5.6 needs at least two key benefits and two key risks in its table.');
+      need(r, (br.label ?? [1]).length === 0, `2.5.6 and the proposed label disagree: ${(br.label ?? []).join(' ')}`);
+      const ig = j.integrated ?? {};
+      need(r, ig.iss && ig.ise, 'The ISS and the ISE must be in 5.3.5.3.');
+      need(r, (ig.findings ?? [1]).length === 0, `Integrated analyses: ${(ig.findings ?? []).join(' ')}`);
+      const v = j.verdant1 ?? {};
+      need(r, v.randomised === 45 && v.planned === 324, `VERDANT-1 should be the first cohort of 45 of 324 planned (the hand-off says ${v.randomised} of ${v.planned}).`);
+      need(r, v.own && /^TLF Programming Lab analysis package/.test(v.source ?? ''), 'VERDANT-1 still uses the builder’s reference outputs. Import your analysis package from step 6 on the Module 2 tab, as the study report in step 7 did.');
+      r.found.push(`Sequence ${j.sequence}: ${placed.length} of ${req.length} Module 2 documents placed${(j.docs?.['2.4']?.placed ? ', with 2.4' : '')}`, `Claim checker: ${placed.reduce((n, c) => n + (j.docs[c].errors ?? 0), 0)} errors, ${placed.reduce((n, c) => n + (j.docs[c].warnings ?? 0), 0)} warnings`, `2.5.6: ${br.benefits ?? 0} benefits, ${br.risks ?? 0} risks; ISS ${ig.iss ? 'and' : 'or'} ISE ${ig.iss && ig.ise ? 'in 5.3.5.3' : 'missing'}`, `VERDANT-1: ${v.randomised} of ${v.planned} planned, from ${v.source ?? 'no file'}`);
+      return r;
+    },
+  },
+  {
     id: 'nda', phase: 'The marketing application', title: 'File the NDA', app: 'eCTD Dossier Builder', url: GH + 'ectd-dossier-builder/',
     story: 'The phase 3 studies VERDANT-1 and VERDANT-2 succeed. Halcyon Ridge files the new drug application for Ostrevia 10 mg and 25 mg: Module 1 with Form FDA 356h, the Module 2 summaries, the quality, nonclinical and clinical modules, as sequence 0000.',
     todo: ['Create a project: Ostrevia, US NDA (or start mission 1, which builds the same sequence).', 'Build sequence 0000, clear the validator and publish it.', 'Export the project file. Keep it: the next steps add to it.'],
     file: 'eCTD project file (.json)',
-    check(j) {
+    check(j, journey) {
       const r = res(); const p = ectdProject(r, j); if (!p) return r;
       need(r, p.productId === OSTREVIA, `This project is for a different product (${p.productId}). Use Ostrevia.`);
       need(r, p.region === 'US' && p.appType === 'nda', 'This project is not a US NDA.');
+      // The NDA carries the Module 2 written in step 9: check that step first.
+      if (journey) need(r, journey.module2?.ok, 'Check step 9 (the Module 2 summaries) first: the NDA carries them.');
       const s0 = (p.sequences ?? []).find((s) => s.number === '0000');
       sent(r, s0, 'The original NDA');
       if (s0) r.found.push(seqLine(s0));
@@ -233,8 +267,8 @@ export const STEPS = [
   },
   {
     id: 'lifecycle', phase: 'After approval', title: 'Put both changes into the dossier', app: 'eCTD Dossier Builder', url: GH + 'ectd-dossier-builder/',
-    story: 'Publishing imports the change package and the labelling package into the NDA project from step 9. Each becomes a new sequence that replaces the right documents, so the dossier shows the product’s whole history.',
-    todo: ['Import the NDA project file from step 9, if it is not still in the app.', 'On the Sequences tab, use Import change package and Import labelling package.', 'Place the documents each to-do list asks for (with Form FDA 356h in 1.1), clear the validator, publish both sequences and export the project file again.'],
+    story: 'Publishing imports the change package and the labelling package into the NDA project from step 10. Each becomes a new sequence that replaces the right documents, so the dossier shows the product’s whole history.',
+    todo: ['Import the NDA project file from step 10, if it is not still in the app.', 'On the Sequences tab, use Import change package and Import labelling package.', 'Place the documents each to-do list asks for (with Form FDA 356h in 1.1), clear the validator, publish both sequences and export the project file again.'],
     file: 'eCTD project file (.json)',
     check(j) {
       const r = res(); const p = ectdProject(r, j); if (!p) return r;
@@ -243,7 +277,7 @@ export const STEPS = [
       const cmc = seqs.find((s) => s.changePackage), lab = seqs.find((s) => s.labellingPackage);
       if (need(r, cmc, 'No sequence was made from a change package yet.')) sent(r, cmc, 'The manufacturing change');
       if (need(r, lab, 'No sequence was made from a labelling package yet.')) sent(r, lab, 'The labeling supplement');
-      if (lab) need(r, /^Labeling supplement:/.test(lab.description ?? ''), 'The labelling sequence was not made from the CCDS 4.0 change request. Import the package from the change (step 11).');
+      if (lab) need(r, /^Labeling supplement:/.test(lab.description ?? ''), 'The labelling sequence was not made from the CCDS 4.0 change request. Import the package from the change (step 12).');
       r.found.push(...[...seqs].sort((a, b) => a.number.localeCompare(b.number)).map(seqLine));
       return r;
     },

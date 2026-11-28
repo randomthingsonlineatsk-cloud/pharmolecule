@@ -1,0 +1,159 @@
+{
+ "format": "ectd-dossier-builder/module2-handoff",
+ "schema": 1,
+ "app": "ectd-dossier-builder",
+ "exportedUtc": "2026-11-29T00:00:00Z",
+ "project": {
+  "name": "Ostrevia NDA",
+  "productId": "nce-tablet",
+  "region": "US",
+  "appType": "nda",
+  "mission": false,
+  "userId": null,
+  "classId": null
+ },
+ "sequence": "0000",
+ "docs": {
+  "2.2": {
+   "placed": true,
+   "version": 1,
+   "seq": "0000",
+   "words": 60,
+   "errors": 0,
+   "warnings": 0,
+   "unlinked": 0,
+   "stale": 0,
+   "codes": []
+  },
+  "2.3": {
+   "placed": true,
+   "version": 1,
+   "seq": "0000",
+   "words": 541,
+   "errors": 0,
+   "warnings": 0,
+   "unlinked": 0,
+   "stale": 0,
+   "codes": []
+  },
+  "2.5": {
+   "placed": true,
+   "version": 1,
+   "seq": "0000",
+   "words": 532,
+   "errors": 0,
+   "warnings": 0,
+   "unlinked": 0,
+   "stale": 0,
+   "codes": []
+  },
+  "2.7.1": {
+   "placed": true,
+   "version": 1,
+   "seq": "0000",
+   "words": 56,
+   "errors": 0,
+   "warnings": 0,
+   "unlinked": 0,
+   "stale": 0,
+   "codes": []
+  },
+  "2.7.2": {
+   "placed": true,
+   "version": 1,
+   "seq": "0000",
+   "words": 44,
+   "errors": 0,
+   "warnings": 0,
+   "unlinked": 0,
+   "stale": 0,
+   "codes": []
+  },
+  "2.7.3": {
+   "placed": true,
+   "version": 1,
+   "seq": "0000",
+   "words": 139,
+   "errors": 0,
+   "warnings": 0,
+   "unlinked": 0,
+   "stale": 0,
+   "codes": []
+  },
+  "2.7.4": {
+   "placed": true,
+   "version": 1,
+   "seq": "0000",
+   "words": 106,
+   "errors": 0,
+   "warnings": 0,
+   "unlinked": 0,
+   "stale": 0,
+   "codes": []
+  },
+  "2.7.5": {
+   "placed": true,
+   "version": 1,
+   "seq": "0000",
+   "words": 21,
+   "errors": 0,
+   "warnings": 1,
+   "unlinked": 0,
+   "stale": 0,
+   "codes": [
+    "C10"
+   ]
+  },
+  "2.7.6": {
+   "placed": true,
+   "version": 1,
+   "seq": "0000",
+   "words": 332,
+   "errors": 0,
+   "warnings": 0,
+   "unlinked": 0,
+   "stale": 0,
+   "codes": []
+  },
+  "2.4": {
+   "placed": false
+  },
+  "2.6.1": {
+   "placed": false
+  },
+  "2.6.2": {
+   "placed": false
+  },
+  "2.6.3": {
+   "placed": false
+  },
+  "2.6.4": {
+   "placed": false
+  },
+  "2.6.5": {
+   "placed": false
+  },
+  "2.6.6": {
+   "placed": false
+  },
+  "2.6.7": {
+   "placed": false
+  }
+ },
+ "benefitRisk": {
+  "benefits": 2,
+  "risks": 4,
+  "label": []
+ },
+ "integrated": {
+  "iss": true,
+  "ise": true,
+  "findings": []
+ },
+ "verdant1": {
+  "randomised": 45,
+  "planned": 324,
+  "source": "TLF Programming Lab reference programs",
+  "own": false
+ }
+}

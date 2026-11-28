@@ -1,0 +1,27 @@
+{
+  "kind": "pharmolecule/passport-record",
+  "schema": 1,
+  "app": "ectd-module2-writer",
+  "appName": "eCTD Dossier Builder: Module 2 writer",
+  "certificate": "Module 2 writer badge",
+  "appUrl": "https://randomthingsonlineatsk-cloud.github.io/ectd-dossier-builder/#/progress",
+  "name": "Asha Rao",
+  "userId": "u-asha",
+  "issued": "2026-11-29",
+  "basis": "{\"app\":\"ectd-module2-writer\",\"name\":\"Asha Rao\",\"userId\":\"u-asha\",\"date\":\"2026-11-29\",\"missions\":[[26,100],[27,100],[28,100],[29,null],[30,null]],\"lessons\":[[11,100],[12,null]]}",
+  "code": "M2-8EFB-88A8-A93A",
+  "criteria": [
+    {
+      "label": "Missions 26, 27, 28, 29, 30 at 80% or more",
+      "met": false
+    },
+    {
+      "label": "Lessons 11 and 12 (Module 2) at 80% or more",
+      "met": false
+    }
+  ],
+  "distinction": false,
+  "alg": "sha256",
+  "notice": "Portfolio certificate from a training app. Not an accreditation.",
+  "seal": "dcf07f52813cd83509c5f5be98ec62e3302020dbf0913ba38ca2140458a22287"
+}

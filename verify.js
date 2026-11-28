@@ -9,6 +9,7 @@ export const BUNDLE_KIND = 'pharmolecule/passport';
 
 export const APPS = {
   'ectd-dossier-builder': { name: 'eCTD Dossier Builder', url: 'https://randomthingsonlineatsk-cloud.github.io/ectd-dossier-builder/#/progress', alg: 'sha256', prefix: '', certs: 1 },
+  'ectd-module2-writer': { name: 'eCTD Dossier Builder: Module 2 writer', url: 'https://randomthingsonlineatsk-cloud.github.io/ectd-dossier-builder/#/progress', alg: 'sha256', prefix: 'M2-', certs: 1 },
   'variations-classifier': { name: 'Variations Classifier', url: 'https://randomthingsonlineatsk-cloud.github.io/variations-classifier/#/progress', alg: 'sha256', prefix: 'VC-', certs: 1 },
   'labelling-workbench': { name: 'Labelling Workbench', url: 'https://randomthingsonlineatsk-cloud.github.io/labelling-workbench/#/progress', alg: 'sha256', prefix: 'LW-', certs: 5 },
   'cdm-query-console': { name: 'CDM Query & Edit-Check Console', url: 'https://randomthingsonlineatsk-cloud.github.io/cdm-query-console/', alg: 'cyrb53', prefix: 'CDM-', certs: 1 },
