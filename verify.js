@@ -17,6 +17,7 @@ export const APPS = {
   'edc-study-build-lab': { name: 'EDC Study Build Lab', url: 'https://randomthingsonlineatsk-cloud.github.io/edc-study-build-lab/', alg: 'cyrb53', prefix: 'EDC-', certs: 1 },
   'medical-coding-trainer': { name: 'Medical Coding Trainer', url: 'https://randomthingsonlineatsk-cloud.github.io/medical-coding-trainer/', alg: 'cyrb53', prefix: 'MCT-', certs: 1 },
   'protocol-builder': { name: 'Protocol Builder', url: 'https://randomthingsonlineatsk-cloud.github.io/protocol-builder/', alg: 'cyrb53', prefix: 'PB-', certs: 1 },
+  'protocol-builder-ib': { name: 'Protocol Builder: Investigator’s Brochure writer', url: 'https://randomthingsonlineatsk-cloud.github.io/protocol-builder/', alg: 'cyrb53', prefix: 'IBW-', certs: 1 },
   'plain-language-lab': { name: 'Plain Language Lab', url: 'https://randomthingsonlineatsk-cloud.github.io/plain-language-lab/', alg: 'cyrb53', prefix: 'PL-', certs: 1 },
   'csr-narrative-studio': { name: 'CSR & Narrative Studio', url: 'https://randomthingsonlineatsk-cloud.github.io/csr-narrative-studio/', alg: 'cyrb53', prefix: 'CS-', certs: 1 },
   'reporting-guideline-navigator': { name: 'Reporting Guideline Navigator', url: 'https://randomthingsonlineatsk-cloud.github.io/reporting-guideline-navigator/', alg: 'cyrb53', prefix: 'RG-', certs: 1 },

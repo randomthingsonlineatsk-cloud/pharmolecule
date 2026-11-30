@@ -1,0 +1,122 @@
+{
+ "format": "protocol-builder-ib-handoff",
+ "schema": 1,
+ "exportedUtc": "2026-11-30T16:36:20.516Z",
+ "app": {
+  "name": "Protocol Builder",
+  "url": "https://randomthingsonlineatsk-cloud.github.io/protocol-builder/"
+ },
+ "learner": {
+  "userId": "L-pozkte0w",
+  "classId": ""
+ },
+ "protocol": {
+  "id": "HRP-301",
+  "version": "1.0",
+  "source": "blank",
+  "project": "My VERDANT-1",
+  "citesEdition": 3,
+  "highestDose": 25,
+  "risksText": "Identified risks of lumiravostat from the phase 2 trial HRP-201 and the nonclinical programme: upper respiratory tract infections, raised ALT, and a potential risk of hepatitis B virus reactivation (a class effect of kinase inhibitors that modulate immunity). Mitigations: exclusion of HBsAg-positive participants and of those with detectable HBV DNA (EX01); HBV DNA monitoring every 4 weeks in anti-HBc-positive participants; liver tests at every visit (P07); discontinuation for ALT above 5 × ULN (7.1). Embryo-fetal toxicity was seen in animals: contraception and pregnancy tests (5.4, 8.4.5)."
+ },
+ "ib": {
+  "product": "lumiravostat",
+  "edition": 3,
+  "released": "2025-11-15",
+  "dataCutoff": "2025-09-30",
+  "maxHumanDose": {
+   "value": 50,
+   "unit": "mg",
+   "text": "50 mg once daily for 14 days (single doses up to 100 mg)"
+  },
+  "rsi": [
+   {
+    "term": "Upper respiratory tract infection",
+    "frequency": "Very common (12%)"
+   },
+   {
+    "term": "Alanine aminotransferase increased",
+    "frequency": "Common (3%)"
+   }
+  ]
+ },
+ "checks": {
+  "rsiHigh": 1,
+  "rsiNotInRisks": [],
+  "doseAboveIb": false,
+  "editionMismatch": false,
+  "high": 1,
+  "medium": 1,
+  "low": 0
+ },
+ "rsiFile": {
+  "format": "protocol-builder/rsi",
+  "schema": 1,
+  "product": {
+   "id": "lumiravostat",
+   "name": "lumiravostat (Ostrevia)",
+   "code": "HRP-4417",
+   "authorised": false
+  },
+  "versions": [
+   {
+    "edition": 2,
+    "effective": {
+     "US": "2024-11-20",
+     "EU": "2025-01-28",
+     "IN": "2025-02-14"
+    },
+    "terms": [
+     {
+      "term": "Alanine aminotransferase increased",
+      "soc": "Investigations",
+      "frequency": "Common (2 of 64)",
+      "aka": [
+       "ALT increased"
+      ],
+      "seriousCases": 2,
+      "exposed": 64,
+      "source": "HRP-102 and HRP-103"
+     }
+    ]
+   },
+   {
+    "edition": 3,
+    "effective": {
+     "US": "2025-11-15",
+     "EU": "2026-01-20",
+     "IN": "2026-02-10"
+    },
+    "terms": [
+     {
+      "term": "Upper respiratory tract infection",
+      "soc": "Infections and infestations",
+      "frequency": "Very common (12%)",
+      "aka": [
+       "upper respiratory tract infections",
+       "URTI"
+      ],
+      "exposed": 180,
+      "source": "HRP-201, data cut 2025-09-30"
+     },
+     {
+      "term": "Alanine aminotransferase increased",
+      "soc": "Investigations",
+      "frequency": "Common (3%)",
+      "aka": [
+       "raised ALT",
+       "ALT increased",
+       "ALT above"
+      ],
+      "seriousCases": 2,
+      "exposed": 180,
+      "source": "HRP-201, data cut 2025-09-30",
+      "note": "2 cases of ALT above 5 × ULN led to hospital admission for investigation; both resolved"
+     }
+    ]
+   }
+  ],
+  "rules": "Judge a serious suspected reaction against the version in force on its onset date in the region (CTR Q&A 7.21). EU and India: unexpected if the term is not listed, if the case goes beyond it in specificity or severity, if it now occurs more often than stated, or if it is fatal or life-threatening and the product is not authorised. US: unexpected if not listed in the IB at the specificity or severity seen (21 CFR 312.32(a)).",
+  "terms": "App-made terms list in the style of MedDRA; not MedDRA."
+ }
+}

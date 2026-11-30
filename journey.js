@@ -188,6 +188,26 @@ export const STEPS = [
     },
   },
   {
+    id: 'ib', phase: 'During the trial', title: 'Keep the Investigator’s Brochure current', app: 'Protocol Builder', url: GH + 'protocol-builder/',
+    story: 'A year after edition 3, the first cohorts of VERDANT-1 and VERDANT-2 and the 52-week cut of HRP-303 are in, with four serious deep vein thromboses. The annual update is due 60 days after the data lock point. Edition 3’s reference safety information still lists a non-serious reaction. Edition 4 must correct it, add what the data now show, and VERDANT-1 must be amended to cite it.',
+    todo: ['In the Protocol Builder, open your VERDANT-1 project from step 2, Investigator’s brochure tab: “Use Ostrevia’s IB, edition 3” (or play mission M18 first to practise).', 'Versions tab: start edition 4; bring in the new data, decide the RSI, write the summary of changes, release it and send it to the investigators and the ethics committee.', 'Versions and amendments: amend VERDANT-1 to cite edition 4 and name the new risk in 2.2.1. Then, on the Output tab of the brochure, download the hand-off for the Ostrevia journey.'],
+    file: 'IB hand-off (.json)',
+    check(j) {
+      const r = res();
+      if (!need(r, j?.format === 'protocol-builder-ib-handoff', 'This is not an IB hand-off. Download it from the Investigator’s brochure, Output tab (Hand-off for the Ostrevia journey).')) return r;
+      need(r, j.protocol?.id === 'HRP-301', `This IB goes with ${j.protocol?.id}. Use your VERDANT-1 (HRP-301) project.`);
+      need(r, !['example', 'mission'].includes(j.protocol?.source), `This is ${j.protocol?.source === 'mission' ? 'a mission project' : 'the app’s worked example'}. Use your own VERDANT-1 project from step 2.`);
+      need(r, j.ib?.product === 'lumiravostat', `This IB is for ${j.ib?.product}, not lumiravostat (Ostrevia).`);
+      need(r, (j.ib?.edition ?? 0) >= 4 && !!j.ib?.released, `The IB is edition ${j.ib?.edition}${j.ib?.released ? '' : ', not released yet'}. Release edition 4 with the annual update.`);
+      need(r, j.protocol?.citesEdition === j.ib?.edition, `VERDANT-1 cites edition ${j.protocol?.citesEdition ?? 'none'} but the IB handed in is edition ${j.ib?.edition}. Amend the protocol to cite it.`);
+      need(r, (j.checks?.rsiHigh ?? 1) === 0, `${j.checks?.rsiHigh} high finding(s) in the reference safety information.`);
+      need(r, (j.checks?.rsiNotInRisks ?? ['?']).length === 0, `Expected reactions not named as risks in VERDANT-1’s 2.2.1: ${(j.checks?.rsiNotInRisks ?? []).join(', ')}.`);
+      need(r, j.checks?.doseAboveIb === false, 'VERDANT-1 doses above the highest dose the IB says humans have had.');
+      r.found.push(`IB edition ${j.ib?.edition ?? '?'} released ${j.ib?.released || '(not released)'}, data cut-off ${j.ib?.dataCutoff || '?'}`, `RSI: ${(j.ib?.rsi ?? []).map((t) => `${t.term} (${t.frequency})`).join('; ') || 'empty'}`, `VERDANT-1 version ${j.protocol?.version ?? ''} cites edition ${j.protocol?.citesEdition ?? 'none'}`);
+      return r;
+    },
+  },
+  {
     id: 'module2', phase: 'The marketing application', title: 'Write the Module 2 summaries', app: 'eCTD Dossier Builder (Module 2 Summary Writer)', url: GH + 'ectd-dossier-builder/',
     story: 'Before the NDA goes out, the regulatory writers write Module 2: the introduction, the Quality Overall Summary from Module 3, the clinical overview with its benefit-risk section, and the clinical summaries and synopses from the VERDANT-1 results and the other studies. Every number must trace to its source and match it, every key risk must be in the proposed label, and the pooled analyses must be in the ISS and ISE in 5.3.5.3, which 2.7.3 and 2.7.4 point to.',
     todo: ['In the eCTD Dossier Builder, open your Ostrevia US NDA project (not a mission). On the Module 2 tab, in Study data, import your analysis package (.zip) from step 6, so VERDANT-1 is your own results.', 'Write and place 2.2, 2.3, 2.5 (with the benefits and risks table) and 2.7.1 to 2.7.6 in sequence 0000, inserting every value from its source, until the checker shows no errors and nothing typed or out of date. Pool VERDANT-1 and VERDANT-2 for 2.7.3 and 2.7.4.', 'Make sure the ISS and ISE are in 5.3.5.3.', 'On the Module 2 tab, download “Hand-off for the Ostrevia journey (.json)”.'],
@@ -228,8 +248,8 @@ export const STEPS = [
       const r = res(); const p = ectdProject(r, j); if (!p) return r;
       need(r, p.productId === OSTREVIA, `This project is for a different product (${p.productId}). Use Ostrevia.`);
       need(r, p.region === 'US' && p.appType === 'nda', 'This project is not a US NDA.');
-      // The NDA carries the Module 2 written in step 9: check that step first.
-      if (journey) need(r, journey.module2?.ok, 'Check step 9 (the Module 2 summaries) first: the NDA carries them.');
+      // The NDA carries the Module 2 written in step 10: check that step first.
+      if (journey) need(r, journey.module2?.ok, 'Check step 10 (the Module 2 summaries) first: the NDA carries them.');
       const s0 = (p.sequences ?? []).find((s) => s.number === '0000');
       sent(r, s0, 'The original NDA');
       if (s0) r.found.push(seqLine(s0));
@@ -268,7 +288,7 @@ export const STEPS = [
   {
     id: 'lifecycle', phase: 'After approval', title: 'Put both changes into the dossier', app: 'eCTD Dossier Builder', url: GH + 'ectd-dossier-builder/',
     story: 'Publishing imports the change package and the labelling package into the NDA project from step 10. Each becomes a new sequence that replaces the right documents, so the dossier shows the product’s whole history.',
-    todo: ['Import the NDA project file from step 10, if it is not still in the app.', 'On the Sequences tab, use Import change package and Import labelling package.', 'Place the documents each to-do list asks for (with Form FDA 356h in 1.1), clear the validator, publish both sequences and export the project file again.'],
+    todo: ['Import the NDA project file from step 11, if it is not still in the app.', 'On the Sequences tab, use Import change package and Import labelling package.', 'Place the documents each to-do list asks for (with Form FDA 356h in 1.1), clear the validator, publish both sequences and export the project file again.'],
     file: 'eCTD project file (.json)',
     check(j) {
       const r = res(); const p = ectdProject(r, j); if (!p) return r;
@@ -277,7 +297,7 @@ export const STEPS = [
       const cmc = seqs.find((s) => s.changePackage), lab = seqs.find((s) => s.labellingPackage);
       if (need(r, cmc, 'No sequence was made from a change package yet.')) sent(r, cmc, 'The manufacturing change');
       if (need(r, lab, 'No sequence was made from a labelling package yet.')) sent(r, lab, 'The labeling supplement');
-      if (lab) need(r, /^Labeling supplement:/.test(lab.description ?? ''), 'The labelling sequence was not made from the CCDS 4.0 change request. Import the package from the change (step 12).');
+      if (lab) need(r, /^Labeling supplement:/.test(lab.description ?? ''), 'The labelling sequence was not made from the CCDS 4.0 change request. Import the package from the change (step 13).');
       r.found.push(...[...seqs].sort((a, b) => a.number.localeCompare(b.number)).map(seqLine));
       return r;
     },

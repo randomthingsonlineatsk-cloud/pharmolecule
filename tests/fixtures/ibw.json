@@ -1,0 +1,38 @@
+{
+ "kind": "pharmolecule/passport-record",
+ "schema": 1,
+ "app": "protocol-builder-ib",
+ "appName": "Protocol Builder: Investigator's Brochure writer",
+ "certificate": "Investigator's Brochure writer (ICH E6(R3) Appendix A), with distinction",
+ "appUrl": "https://randomthingsonlineatsk-cloud.github.io/protocol-builder/",
+ "name": "Khan Gulrez Shagufa Fazal Ahmed",
+ "userId": "L-ib-fixture",
+ "issued": "2026-11-30",
+ "alg": "cyrb53",
+ "basis": "khan gulrez shagufa fazal ahmed|M16:90:pass,M17:90:pass,M18:90:pass,M19:90:pass,M20:100:expert,M21:85:pass|quiz:3/3|drill:90|L-ib-fixture",
+ "code": "IBW-F55C9-DA977",
+ "criteria": [
+  {
+   "label": "M16 Write a first-in-human Investigator’s Brochure passed",
+   "met": true
+  },
+  {
+   "label": "M17 Fix a reference safety information table with ten errors passed",
+   "met": true
+  },
+  {
+   "label": "M18 The annual update of the Investigator’s Brochure passed",
+   "met": true
+  },
+  {
+   "label": "M19 Check an Investigator’s Brochure against its data passed",
+   "met": true
+  },
+  {
+   "label": "All 3 IB lesson quizzes passed",
+   "met": true
+  }
+ ],
+ "distinction": true,
+ "seal": "0769be8d030fc9"
+}
