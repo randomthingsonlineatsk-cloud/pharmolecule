@@ -40,4 +40,23 @@ for (const [f, complete] of [['arp.json', true], ['arp-partial.json', false], ['
 }
 assert.equal((await verifyRecord({ kind: 'other' })).ok, false); n++;
 assert.equal(await passportCode('Asha Rao', ['B', 'A']), await passportCode(' asha rao', ['A', 'B'])); n++;
+// The case chain: one signal through five apps.
+{
+  const { checkChain, linkOf } = await import('../chain.js');
+  const all = Object.fromEntries(['intake', 'signals', 'report', 'label', 'ectd'].map((k) => [k, json(`chain-${k}.json`)]));
+  for (const [k, j] of Object.entries(all)) { assert.equal(linkOf(j), k); n++; }
+  let r = checkChain(all);
+  assert.equal(r.complete, true, JSON.stringify(Object.values(r.links).flatMap((x) => x?.problems ?? []))); assert.equal(r.term, 'Pulmonary embolism'); n += 2;
+  const { intake: _i, ...noIntake } = all;
+  assert.equal(checkChain(noIntake).complete, true); n++;
+  r = checkChain({ ...all, label: json('labelling-package-ccds4-us.json') });
+  assert.equal(r.complete, false); assert.match(r.links.label.problems.join(' '), /not about "Pulmonary embolism"/); n += 2;
+  r = checkChain({ ...all, report: { ...all.report, signals: [{ ...all.report.signals[0], from: 'register' }] } });
+  assert.equal(r.links.report.ok, false); n++;
+  r = checkChain({ ...all, report: { ...all.report, review: { ...all.report.review, stage: 'in review' } } });
+  assert.equal(r.complete, false); n++;
+  r = checkChain({ ...all, ectd: json('lifecycle.ectd-project.json') });
+  assert.equal(r.links.ectd.ok, false); n++;
+  assert.equal(checkChain({ ...all, signals: { ...all.signals, signals: all.signals.signals.slice(0, 1) } }).links.signals.ok, false); n++;
+}
 console.log(`${n} checks passed`);

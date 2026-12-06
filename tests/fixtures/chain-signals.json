@@ -1,0 +1,64 @@
+{
+ "format": "signal-lab/signals",
+ "schema": 1,
+ "exportedUtc": "2026-03-20T10:00:00Z",
+ "userId": "u-chain",
+ "classId": null,
+ "app": {
+  "name": "Signal Detection Lab",
+  "author": "Khan Gulrez Shagufa Fazal Ahmed"
+ },
+ "notice": "Training only.",
+ "product": {
+  "id": "lumiravostat",
+  "brand": "Ostrevia",
+  "inn": "lumiravostat",
+  "holder": "Halcyon Ridge Pharmaceuticals (fictional)"
+ },
+ "dataLockPoint": "2026-03-13",
+ "dictionary": "SMD 1.1",
+ "signals": [
+  {
+   "id": "SIG-1",
+   "term": "Neutropenia",
+   "source": "disproportionality",
+   "detectedOn": "2025-04-10",
+   "status": "not validated",
+   "validation": {
+    "decision": "not validated",
+    "reasons": [
+     "listed"
+    ],
+    "date": "2025-04-24",
+    "note": ""
+   },
+   "priority": null,
+   "outcome": null,
+   "evaluation": "",
+   "actions": [],
+   "closedOn": "2025-04-24"
+  },
+  {
+   "id": "SIG-2",
+   "term": "Pulmonary embolism",
+   "source": "case review",
+   "detectedOn": "2025-09-18",
+   "status": "closed",
+   "validation": {
+    "decision": "validated",
+    "reasons": [
+     "new aspect"
+    ],
+    "date": "2025-10-02",
+    "note": ""
+   },
+   "priority": "high",
+   "outcome": "important identified risk",
+   "evaluation": "Reporting rate above background.",
+   "actions": [
+    "CCDS update"
+   ],
+   "closedOn": "2026-02-20"
+  }
+ ]
+}

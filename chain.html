@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ostrevia Case Chain</title>
+<meta name="description" content="Follow one safety signal for the fictional medicine Ostrevia through five training apps, from intake to the dossier, and check that the files tell one story.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.links { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px }
+.link { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); display: grid; gap: 6px }
+.link .row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between }
+.link h2 { font-size: 1.1rem }
+.result ul { margin: 0; padding-left: 18px; font-size: .92rem }
+.result .prob li { color: var(--bad) }
+.thread { margin-top: 16px; font: .9rem var(--mono) }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="logo.png" alt="">
+    <a class="brand" href="./">pharm<span>olecule</span></a>
+    <nav aria-label="Pages"><a href="./">Home</a><a href="journey.html">Lifecycle journey</a><a href="chain.html" aria-current="page">Case chain</a><a href="passport.html">Skills Passport</a></nav>
+  </header>
+
+  <p class="eyebrow">One signal, five apps</p>
+  <h1>Follow a safety signal from intake to the dossier</h1>
+  <p class="lede">A pharmacovigilance team spots a signal for Ostrevia. It is sent on from intake, validated in the Signal Detection Lab, evaluated in the next PSUR, written into the label, and both the PSUR and the label change go into the dossier. Each app makes a file; drop them all here and this page checks that they tell one story: the same product, the same signal, dates in the right order, and everything signed off and published.</p>
+  <label class="drop" id="drop" style="margin-top:18px"><input class="sr" type="file" multiple accept=".json,application/json" id="pick"><span><strong>Drop the files here</strong> or choose them (several at once)</span><span class="small">Each file is recognised by its kind. The PV Intake signal file is optional.</span></label>
+  <p class="thread" id="thread" aria-live="polite"></p>
+  <ol class="links" id="links"></ol>
+  <p class="small muted" style="margin-top:24px">The files are read on this page and are not uploaded anywhere; the result stays in this browser. <button class="btn" type="button" id="reset">Clear</button></p>
+  <footer><span>Built by Khan Gulrez Shagufa Fazal Ahmed</span><span>Training only. Fictional product, company and data.</span></footer>
+</div>
+
+<script type="module">
+import { LINKS, linkOf, checkChain } from './chain.js';
+import { readHandoffFile, esc } from './verify.js';
+const KEY = 'pharmolecule:chain';
+let files = {}, names = {};
+try { const s = JSON.parse(localStorage.getItem(KEY) ?? '{}'); files = s.files ?? {}; names = s.names ?? {}; } catch { /* private window */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ files, names })); } catch { /* too large or blocked */ } };
+const msgs = [];
+function render() {
+  const r = checkChain(files);
+  document.getElementById('thread').innerHTML = r.term ? `Thread: Ostrevia (lumiravostat) · signal <b>${esc(r.term)}</b>${r.complete ? ' · <span class="pill ok">The chain holds</span>' : ''}` : '';
+  document.getElementById('links').innerHTML = LINKS.map((l, i) => {
+    const x = r.links[l.id];
+    const pill = !files[l.id] ? `<span class="pill idle">${l.optional ? 'Optional' : 'No file yet'}</span>` : x.ok ? '<span class="pill ok">Checked</span>' : '<span class="pill bad">Needs work</span>';
+    return `<li class="link"><div class="row"><h2>${i + 1}. ${esc(l.title)}</h2>${pill}</div><div class="small">${esc(l.app)} · ${esc(l.file)}${names[l.id] ? ` · <span class="mono">${esc(names[l.id])}</span>` : ''}</div>
+      ${x ? `<div class="result">${x.problems.length ? `<ul class="prob">${x.problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}<ul>${x.found.filter(Boolean).map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}</li>`;
+  }).join('') + msgs.map((m) => `<li class="small" style="color:var(--bad)">${esc(m)}</li>`).join('');
+}
+async function take(list) {
+  msgs.length = 0;
+  for (const f of list) {
+    try { const { json } = await readHandoffFile(f); const id = linkOf(json); if (!id) { msgs.push(`${f.name}: not one of the five files.`); continue; } files[id] = json; names[id] = f.name; }
+    catch (e) { msgs.push(`${f.name}: ${e.message}`); }
+  }
+  save(); render();
+}
+const drop = document.getElementById('drop');
+document.getElementById('pick').addEventListener('change', (e) => take([...e.target.files]));
+drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); take([...e.dataTransfer.files]); });
+document.getElementById('reset').addEventListener('click', () => { files = {}; names = {}; msgs.length = 0; save(); render(); });
+render();
+</script>
+</body>
+</html>

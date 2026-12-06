@@ -1,0 +1,23 @@
+{
+ "kind": "pv-app/labelling-signal",
+ "schema": 1,
+ "app": {
+  "name": "PV Intake & Triage Console",
+  "author": "Khan Gulrez Shagufa Fazal Ahmed"
+ },
+ "notice": "Training only. Fictional products and cases.",
+ "product": {
+  "inn": "lumiravostat"
+ },
+ "signal": {
+  "title": "Pulmonary embolism",
+  "kind": "warning",
+  "validatedOn": "2025-10-02",
+  "proposedWording": "Venous thromboembolism, including pulmonary embolism, has been reported...",
+  "evidence": "Serious cases in the safety database (fictional)",
+  "markets": [
+   "us",
+   "eu"
+  ]
+ }
+}
