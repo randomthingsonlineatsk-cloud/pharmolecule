@@ -18,6 +18,7 @@ const journey = [['ib', 'ib-handoff.json', true], ['ib', 'ib-handoff-ed3.json', 
   ['nda', 'nda.ectd-project.json', true], ['nda', 'ind.ectd-project.json', false],
   ['cmc', 'change-package-us.json', true], ['label', 'labelling-package-ccds4-us.json', true], ['label', 'labelling-package-us.json', false], ['label', 'change-package-us.json', false],
   ['lifecycle', 'lifecycle.ectd-project.json', true], ['lifecycle', 'nda.ectd-project.json', false],
+  ['psur', 'psur-report.json', true], ['psur', 'psur-report-unsigned.json', false], ['psur', 'dsur-report.json', false], ['psur', 'rgn-handoff.json', false],
   ['publish', 'rgn-handoff.json', true], ['publish', 'rgn-handoff-start.json', false], ['publish', 'csr-handoff.json', false]];
 for (const [id, f, want] of journey) {
   const { json: j } = await readHandoffFile(file(f));
@@ -28,8 +29,8 @@ for (const [id, f, want] of journey) {
 // File the NDA needs step 9 (Module 2) checked first, when the journey is known.
 { const { json: j } = await readHandoffFile(file('nda.ectd-project.json')); const nda = STEPS.find((s) => s.id === 'nda');
   assert.equal(nda.check(j, { module2: { ok: true } }).ok, true); assert.equal(nda.check(j, {}).ok, false); n += 2; }
-assert.equal(STEPS.length, 15); assert.equal(STEPS.findIndex((s) => s.id === 'module2'), 9); assert.equal(STEPS.findIndex((s) => s.id === 'ib'), 8); n += 2;
-for (const [f, complete] of [['m2.json', true], ['m2-partial.json', false], ['ectd.json', true], ['vc-unmet.json', false], ['lw-eu.json', true], ['cdm.json', true], ['sdtm.json', true], ['edc.json', true], ['mct.json', true], ['tlf.json', true], ['pb.json', true], ['ibw.json', true], ['pl.json', true], ['cs.json', true], ['cs-partial.json', false], ['rgn.json', true], ['rgn-partial.json', false]]) {
+assert.equal(STEPS.length, 16); assert.equal(STEPS.findIndex((s) => s.id === 'module2'), 9); assert.equal(STEPS.findIndex((s) => s.id === 'ib'), 8); n += 2;
+for (const [f, complete] of [['arp.json', true], ['arp-partial.json', false], ['m2.json', true], ['m2-partial.json', false], ['ectd.json', true], ['vc-unmet.json', false], ['lw-eu.json', true], ['cdm.json', true], ['sdtm.json', true], ['edc.json', true], ['mct.json', true], ['tlf.json', true], ['pb.json', true], ['ibw.json', true], ['pl.json', true], ['cs.json', true], ['cs-partial.json', false], ['rgn.json', true], ['rgn-partial.json', false]]) {
   const r = json(f);
   const v = await verifyRecord(r);
   assert.equal(v.ok, true, f); assert.equal(v.complete, complete, f);

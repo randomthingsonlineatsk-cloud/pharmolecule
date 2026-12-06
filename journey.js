@@ -303,6 +303,27 @@ export const STEPS = [
     },
   },
   {
+    id: 'psur', phase: 'After approval', title: 'Report its safety every period', app: 'Aggregate Report Planner', url: GH + 'aggregate-report-planner/',
+    story: 'Ostrevia has now been marketed for three years. Its EU periodic safety update report for the year to 13 March 2026 has to take in a signal that became an important identified risk (venous thromboembolism): the numbers checked against the safety database, the signal and risk evaluation, the RMP checklist, a benefit-risk effects table, and the label and IB hand-offs. The EU QPPV, not the author, reviews it and signs it off before it goes to the PSUR Repository.',
+    todo: ['In the Aggregate Report Planner, Reports tab, start the EU PSUR (PBRER format) for 14 March 2025 to 13 March 2026 and fill the key figures from the data.', 'Write every section, build the effects table, complete the RMP checklist and export the labelling and RSI hand-offs, until no high finding is left.', 'In Review and sign-off, name yourself as author and another person as reviewer with the role EU QPPV; send it for review, resolve the comments, give a reason for any medium finding, and sign off.', 'Download “Report file”.'],
+    file: 'Aggregate Report Planner report file (.json)',
+    check(j) {
+      const r = res();
+      if (!need(r, j?.format === 'aggregate-planner/report', 'This is not a report file from the Aggregate Report Planner. Download it from the report (Report file).')) return r;
+      need(r, j.product?.inn === 'lumiravostat', `This report is for ${j.product?.brand ?? 'another product'}. Use Ostrevia.`);
+      need(r, j.report?.type === 'PBRER' && j.report?.region === 'EU', `This is a ${j.report?.kind ?? 'different report'}. Write the EU PSUR (PBRER format).`);
+      need(r, (j.findings?.high ?? 1) === 0, `${j.findings?.high} high finding(s) are still open in the report.`);
+      need(r, j.review?.stage === 'signed off' && j.review?.signoff, 'The report is not signed off yet. Take it through Review and sign-off.');
+      if (j.review?.signoff) {
+        need(r, j.review.signoff.role === 'EU QPPV', `It was signed off by the ${j.review.signoff.role}; an EU PSUR is signed off by the EU QPPV.`);
+        need(r, (j.review.reviewer ?? '').trim().toLowerCase() !== (j.review.author ?? '').trim().toLowerCase(), 'The reviewer is the author. Someone else signs off.');
+      }
+      need(r, (j.review?.openComments ?? 1) === 0, 'Review comments are still open.');
+      r.found.push(`${j.product?.brand} · ${j.report?.kind} · ${j.report?.start} to ${j.report?.dataLockPoint}`, `Findings: ${j.findings?.high ?? '?'} high, ${j.findings?.medium ?? '?'} medium`, j.review?.signoff ? `Signed off by ${j.review.signoff.by} (${j.review.signoff.role}) on ${j.review.signoff.date}, version ${j.review.signoff.version}` : `Review stage: ${j.review?.stage ?? 'none'}`);
+      return r;
+    },
+  },
+  {
     id: 'publish', phase: 'Publication', title: 'Publish the primary results', app: 'Reporting Guideline Navigator', url: GH + 'reporting-guideline-navigator/',
     story: 'The VERDANT-1 results go to a journal as well as to the regulators. The paper is checked item by item against CONSORT 2025, the abstract keeps to the journal’s limits with every number traced to the study outputs and the trial registration number, the authors are those who meet all four ICMJE criteria, and the medical writing support is acknowledged with its funder, as GPP 2022 asks.',
     todo: ['In the Reporting Guideline Navigator, open the VERDANT-1 article from the library (not a mission).', 'In the Checklist workspace, tag every CONSORT 2025 item; none may be missing.', 'On the Abstract page, write the Fennick Journal abstract until every check passes, with the registration number.', 'On the Authorship page, list the authors, each meeting all four ICMJE criteria, and write the writing acknowledgement.', 'On the Export page, download “Journey hand-off (.json)”.'],
