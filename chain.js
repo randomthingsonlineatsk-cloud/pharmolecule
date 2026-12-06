@@ -56,7 +56,10 @@ export function checkChain(files) {
   if (signals) {
     const r = out();
     need(r, norm(signals.product?.inn) === INN, `The signals file is for ${signals.product?.brand ?? 'another product'}; use Ostrevia.`);
-    if (need(r, sig, term ? `The Signal Detection Lab file has no validated signal "${term}".` : 'The Signal Detection Lab file has no validated signal.')) r.found.push(`${sig.term}: ${sig.status}, validated ${validatedOn ?? '—'}${sig.outcome ? `, outcome ${sig.outcome}` : ''}`)
+    if (need(r, sig, term ? `The Signal Detection Lab file has no validated signal "${term}".` : 'The Signal Detection Lab file has no validated signal.')) {
+      r.found.push(`${sig.term}: ${sig.status}, validated ${validatedOn ?? '—'}${sig.outcome ? `, outcome ${sig.outcome}` : ''}`);
+      if (need(r, Array.isArray(sig.cases) && sig.cases.length, `"${sig.term}" lists no cases. Download the signals file again from the Signal Detection Lab (it now lists each signal's cases).`)) r.found.push(`${sig.cases.length} case(s): ${sig.cases.slice(0, 4).join(', ')}${sig.cases.length > 4 ? '…' : ''}`);
+    }
     res.signals = r;
   }
   let dlp = null;
@@ -65,10 +68,17 @@ export function checkChain(files) {
     need(r, norm(report.product?.inn) === INN, `The report is for ${report.product?.brand ?? 'another product'}; use Ostrevia.`);
     need(r, report.report?.type === 'PBRER', `This is a ${report.report?.kind ?? 'different report'}; the signal is evaluated in a PBRER or an EU PSUR.`);
     dlp = report.report?.dataLockPoint ?? null;
-    const s = (report.signals ?? []).find((x) => norm(x.term) === norm(term));
+    const matches = (report.signals ?? []).filter((x) => norm(x.term) === norm(term));
+    const s = matches.find((x) => x.from === 'signal-lab') ?? matches[0];
     if (need(r, s, term ? `The report does not include the signal "${term}". Import the Signal Detection Lab file in the PBRER's signals panel.` : 'The report lists no signals.')) {
       need(r, s.from === 'signal-lab', `"${s.term}" is in the report from its own register, not from the Signal Detection Lab file. Import that file so the two agree.`);
       need(r, s.evaluated, `"${s.term}" has no evaluation in the report.`);
+      if (s.from === 'signal-lab' && Array.isArray(sig?.cases)) {
+        const same = Array.isArray(s.cases) && s.cases.length === sig.cases.length && s.cases.every((id) => sig.cases.includes(id));
+        if (need(r, same, `The report's cases for "${s.term}" are not the ones the Signal Detection Lab file lists. Import that same file into the report.`))
+          need(r, s.casesFound === s.cases.length, `${s.cases.length - (s.casesFound ?? 0)} of the ${s.cases.length} cases were not found in the planner's database: the two apps should hold the same cases.`);
+        if (same && s.casesFound === s.cases.length) r.found.push(`The same ${s.cases.length} case(s) as the Signal Detection Lab, each confirmed in the planner's database`);
+      }
       if (validatedOn && dlp) need(r, validatedOn <= dlp, `The signal was validated on ${validatedOn}, after this report's data lock point (${dlp}); it belongs in the next report.`);
     }
     need(r, (report.findings?.high ?? 1) === 0, `${report.findings?.high} high finding(s) are still open in the report.`);

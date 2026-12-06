@@ -74,7 +74,20 @@
    "validatedOn": "2025-10-02",
    "closedOn": "2026-02-20",
    "outcome": "important identified risk",
-   "evaluated": true
+   "evaluated": true,
+   "cases": [
+    "OST-2023-00021",
+    "OST-2023-00033",
+    "OST-2023-00083",
+    "OST-2024-00220",
+    "OST-2025-00310",
+    "OST-2025-00340",
+    "OST-2025-00364",
+    "OST-2025-00443",
+    "OST-2025-00494",
+    "OST-2026-00590"
+   ],
+   "casesFound": 10
   }
  ]
 }

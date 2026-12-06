@@ -58,5 +58,14 @@ assert.equal(await passportCode('Asha Rao', ['B', 'A']), await passportCode(' as
   r = checkChain({ ...all, ectd: json('lifecycle.ectd-project.json') });
   assert.equal(r.links.ectd.ok, false); n++;
   assert.equal(checkChain({ ...all, signals: { ...all.signals, signals: all.signals.signals.slice(0, 1) } }).links.signals.ok, false); n++;
+  const rs = all.report.signals[0];
+  r = checkChain({ ...all, report: { ...all.report, signals: [{ ...rs, cases: rs.cases.slice(1) }] } });
+  assert.equal(r.links.report.ok, false); assert.match(r.links.report.problems.join(' '), /not the ones/); n += 2;
+  r = checkChain({ ...all, report: { ...all.report, signals: [{ ...rs, casesFound: 9 }] } });
+  assert.match(r.links.report.problems.join(' '), /not found in the planner/); n++;
+  r = checkChain({ ...all, signals: { ...all.signals, signals: all.signals.signals.map((x) => ({ ...x, cases: undefined })) } });
+  assert.equal(r.links.signals.ok, false); n++;
+  r = checkChain({ ...all, report: { ...all.report, signals: [{ ...rs, from: 'register', id: 'SIG-OST-VTE' }, rs] } });
+  assert.equal(r.links.report.ok, true); n++;
 }
 console.log(`${n} checks passed`);
