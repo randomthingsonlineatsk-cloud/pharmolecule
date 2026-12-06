@@ -30,7 +30,7 @@ for (const [id, f, want] of journey) {
 { const { json: j } = await readHandoffFile(file('nda.ectd-project.json')); const nda = STEPS.find((s) => s.id === 'nda');
   assert.equal(nda.check(j, { module2: { ok: true } }).ok, true); assert.equal(nda.check(j, {}).ok, false); n += 2; }
 assert.equal(STEPS.length, 16); assert.equal(STEPS.findIndex((s) => s.id === 'module2'), 9); assert.equal(STEPS.findIndex((s) => s.id === 'ib'), 8); n += 2;
-for (const [f, complete] of [['arp.json', true], ['arp-partial.json', false], ['m2.json', true], ['m2-partial.json', false], ['ectd.json', true], ['vc-unmet.json', false], ['lw-eu.json', true], ['cdm.json', true], ['sdtm.json', true], ['edc.json', true], ['mct.json', true], ['tlf.json', true], ['pb.json', true], ['ibw.json', true], ['pl.json', true], ['cs.json', true], ['cs-partial.json', false], ['rgn.json', true], ['rgn-partial.json', false]]) {
+for (const [f, complete] of [['arp.json', true], ['arp-partial.json', false], ['aro.json', true], ['aro-partial.json', false], ['m2.json', true], ['m2-partial.json', false], ['ectd.json', true], ['vc-unmet.json', false], ['lw-eu.json', true], ['cdm.json', true], ['sdtm.json', true], ['edc.json', true], ['mct.json', true], ['tlf.json', true], ['pb.json', true], ['ibw.json', true], ['pl.json', true], ['cs.json', true], ['cs-partial.json', false], ['rgn.json', true], ['rgn-partial.json', false]]) {
   const r = json(f);
   const v = await verifyRecord(r);
   assert.equal(v.ok, true, f); assert.equal(v.complete, complete, f);

@@ -1,0 +1,43 @@
+{
+  "kind": "pharmolecule/passport-record",
+  "schema": 1,
+  "app": "aggregate-report-planner-ops",
+  "appName": "Aggregate Report Planner: running the reporting function",
+  "certificate": "Running the periodic safety reporting function",
+  "appUrl": "https://randomthingsonlineatsk-cloud.github.io/aggregate-report-planner/",
+  "name": "Asha Rao",
+  "userId": "u-fixture",
+  "classId": null,
+  "issued": "2026-12-07",
+  "alg": "cyrb53",
+  "basis": "asha rao|ops|L5:1|insp:6/6:0|capa:3/3|exam:88|rfi:0|u-fixture",
+  "code": "ARO-71238-9414F",
+  "criteria": [
+    {
+      "label": "Lesson 5 quiz passed (80% or more right)",
+      "met": true
+    },
+    {
+      "label": "An inspection closed with 80% of the evidence found and no critical or major finding",
+      "met": true
+    },
+    {
+      "label": "Every late or overdue report in the last 12 months has a root cause and a CAPA (at least one handled)",
+      "met": true
+    },
+    {
+      "label": "A timed exam submitted on time with 80% or more",
+      "met": true
+    },
+    {
+      "label": "A letter from a regulator answered on time with no findings",
+      "met": false
+    },
+    {
+      "label": "Your name entered",
+      "met": true
+    }
+  ],
+  "notice": "Portfolio certificate from a training app. Not an accreditation.",
+  "seal": "1cdf508731e1cf"
+}

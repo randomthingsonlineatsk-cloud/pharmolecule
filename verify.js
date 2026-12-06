@@ -22,6 +22,7 @@ export const APPS = {
   'csr-narrative-studio': { name: 'CSR & Narrative Studio', url: 'https://randomthingsonlineatsk-cloud.github.io/csr-narrative-studio/', alg: 'cyrb53', prefix: 'CS-', certs: 1 },
   'reporting-guideline-navigator': { name: 'Reporting Guideline Navigator', url: 'https://randomthingsonlineatsk-cloud.github.io/reporting-guideline-navigator/', alg: 'cyrb53', prefix: 'RG-', certs: 1 },
   'aggregate-report-planner': { name: 'Aggregate Report Planner', url: 'https://randomthingsonlineatsk-cloud.github.io/aggregate-report-planner/', alg: 'cyrb53', prefix: 'ARP-', certs: 1 },
+  'aggregate-report-planner-ops': { name: 'Aggregate Report Planner: running the reporting function', url: 'https://randomthingsonlineatsk-cloud.github.io/aggregate-report-planner/', alg: 'cyrb53', prefix: 'ARO-', certs: 1 },
   'tlf-programming-lab': { name: 'TLF Programming Lab', url: 'https://randomthingsonlineatsk-cloud.github.io/tlf-programming-lab/', alg: 'cyrb53', prefix: 'TLF-', certs: 1 },
 };
 
